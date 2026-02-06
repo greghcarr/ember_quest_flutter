@@ -6,6 +6,7 @@ import 'package:ember_quest_flutter/managers/segment_manager.dart';
 import 'package:ember_quest_flutter/objects/ground_block.dart';
 import 'package:ember_quest_flutter/objects/platform_block.dart';
 import 'package:ember_quest_flutter/objects/star.dart';
+import 'package:ember_quest_flutter/overlays/hud.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
@@ -15,6 +16,9 @@ class EmberQuestGame extends FlameGame
     with HasCollisionDetection, HasKeyboardHandlerComponents {
   late EmberPlayer _ember;
   double objectSpeed = 0.0;
+
+  int starsCollected = 0;
+  int health = 3;
 
   late double lastBlockXPosition = 0.0;
   late UniqueKey lastBlockKey;
@@ -88,5 +92,7 @@ class EmberQuestGame extends FlameGame
       position: Vector2(128, canvasSize.y - 128),
     );
     world.add(_ember);
+
+    camera.viewport.add(Hud());
   }
 }
