@@ -7,10 +7,12 @@ import 'package:ember_quest_flutter/objects/ground_block.dart';
 import 'package:ember_quest_flutter/objects/platform_block.dart';
 import 'package:ember_quest_flutter/objects/star.dart';
 import 'package:flame/components.dart';
+import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/widgets.dart';
 
-class EmberQuestGame extends FlameGame {
+class EmberQuestGame extends FlameGame 
+    with HasCollisionDetection, HasKeyboardHandlerComponents {
   late EmberPlayer _ember;
   double objectSpeed = 0.0;
 
@@ -83,7 +85,7 @@ class EmberQuestGame extends FlameGame {
     }
 
     _ember = EmberPlayer(
-      position: Vector2(128, canvasSize.y - 70),
+      position: Vector2(128, canvasSize.y - 128),
     );
     world.add(_ember);
   }
